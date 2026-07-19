@@ -1,0 +1,19 @@
+flowchart TD
+    A[User question in CLI] --> B[AppliedDocuBot agent]
+    B --> C[Input validation guardrail]
+    C --> D[Document loader]
+    D --> E[Markdown docs folder]
+    D --> F[Chunk builder]
+    F --> G[Local TF-IDF retriever]
+    G --> H[Ranked evidence snippets]
+    H --> I[Confidence scorer]
+    I --> J{Enough evidence?}
+    J -- No --> K[Safe refusal: I do not know]
+    J -- Yes --> L[RAG generator]
+    L --> M{Gemini key available?}
+    M -- Yes --> N[LLM grounded by retrieved snippets]
+    M -- No --> O[Local extractive grounded answer]
+    N --> P[Answer with evidence]
+    O --> P
+    P --> Q[Logs and evaluation harness]
+    Q --> R[README evidence and model card]
