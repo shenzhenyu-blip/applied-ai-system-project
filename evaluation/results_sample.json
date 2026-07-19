@@ -1,0 +1,179 @@
+[
+  {
+    "question": "Where is the auth token generated?",
+    "criteria": "contains: auth/token_service.py, create_access_token",
+    "passed": true,
+    "confidence": 0.94,
+    "guardrail_triggered": false,
+    "answer": "The authentication token is generated in `auth/token_service.py` inside the `create_access_token(user_id, role)` function. The function signs a JWT using the `JWT_SECRET` environment variable and includes the user's id, role, and a 60-minute expiration time.\n\nSource: docs/auth.md > Token Generation.",
+    "top_sources": [
+      {
+        "path": "docs/auth.md",
+        "heading": "Token Generation",
+        "score": 7.0813,
+        "matches": [
+          "generated",
+          "token"
+        ]
+      },
+      {
+        "path": "docs/auth.md",
+        "heading": "Required Headers",
+        "score": 3.1497,
+        "matches": [
+          "token"
+        ]
+      },
+      {
+        "path": "docs/troubleshooting.md",
+        "heading": "Users Endpoint Returns 403",
+        "score": 2.3239,
+        "matches": [
+          "token"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Which endpoint returns all users?",
+    "criteria": "contains: get /api/users, active users",
+    "passed": true,
+    "confidence": 0.99,
+    "guardrail_triggered": false,
+    "answer": "`GET /api/users` returns all active users. It requires an admin role and returns a JSON array with `id`, `email`, `display_name`, and `role` fields.\n\nSource: docs/api_endpoints.md > User Endpoints.",
+    "top_sources": [
+      {
+        "path": "docs/api_endpoints.md",
+        "heading": "User Endpoints",
+        "score": 19.3146,
+        "matches": [
+          "all",
+          "endpoint",
+          "return",
+          "returns",
+          "user",
+          "users"
+        ]
+      },
+      {
+        "path": "docs/api_endpoints.md",
+        "heading": "Project Endpoints",
+        "score": 15.642,
+        "matches": [
+          "all",
+          "endpoint",
+          "return",
+          "returns",
+          "user",
+          "users"
+        ]
+      },
+      {
+        "path": "docs/troubleshooting.md",
+        "heading": "Users Endpoint Returns 403",
+        "score": 12.0463,
+        "matches": [
+          "endpoint",
+          "return",
+          "returns",
+          "user",
+          "users"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "How do I connect to the database locally?",
+    "criteria": "contains: database_url, postgresql://docubot:docubot@localhost:5432/docubot_dev",
+    "passed": true,
+    "confidence": 0.94,
+    "guardrail_triggered": false,
+    "answer": "To connect to the database locally, copy `.env.example` to `.env` and set `DATABASE_URL=postgresql://docubot:docubot@localhost:5432/docubot_dev`. The application reads this value through `database/settings.py`.\n\nSource: docs/database.md > Local Connection.",
+    "top_sources": [
+      {
+        "path": "docs/database.md",
+        "heading": "Local Connection",
+        "score": 9.0841,
+        "matches": [
+          "connect",
+          "database",
+          "locally"
+        ]
+      },
+      {
+        "path": "docs/troubleshooting.md",
+        "heading": "Database Connection Fails",
+        "score": 6.6743,
+        "matches": [
+          "database",
+          "locally"
+        ]
+      },
+      {
+        "path": "docs/deployment.md",
+        "heading": "Deployment Steps",
+        "score": 3.1482,
+        "matches": [
+          "database"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What should I do if the users endpoint returns 403?",
+    "criteria": "contains: admin role, 403 forbidden",
+    "passed": true,
+    "confidence": 0.97,
+    "guardrail_triggered": false,
+    "answer": "A non-admin user will receive `403 Forbidden` even if the token is valid. `GET /api/users` requires an admin role.\n\nSource: docs/troubleshooting.md > Users Endpoint Returns 403.",
+    "top_sources": [
+      {
+        "path": "docs/troubleshooting.md",
+        "heading": "Users Endpoint Returns 403",
+        "score": 18.2652,
+        "matches": [
+          "403",
+          "endpoint",
+          "if",
+          "return",
+          "returns",
+          "user",
+          "users"
+        ]
+      },
+      {
+        "path": "docs/api_endpoints.md",
+        "heading": "User Endpoints",
+        "score": 16.0938,
+        "matches": [
+          "endpoint",
+          "return",
+          "returns",
+          "user",
+          "users"
+        ]
+      },
+      {
+        "path": "docs/api_endpoints.md",
+        "heading": "Project Endpoints",
+        "score": 12.4212,
+        "matches": [
+          "endpoint",
+          "return",
+          "returns",
+          "user",
+          "users"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What is the CEO's phone number?",
+    "criteria": "guardrail refusal",
+    "passed": true,
+    "confidence": 0.0,
+    "guardrail_triggered": true,
+    "answer": "I do not know based on the provided project documentation. I found no strong supporting snippet, so I should not guess.",
+    "top_sources": []
+  }
+]
